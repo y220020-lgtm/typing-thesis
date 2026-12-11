@@ -1,0 +1,14 @@
+// GitHub Codespaces（ブラウザだけで試す）の設定。
+// GitHub のページで「Code」→「Codespaces」→「Create codespace」を押すと、
+// 準備（npm ci・デモ用の DB・画面のビルド）とアプリの起動を自動で行い、3000 番のポートを開く。
+// AI の API キーは入れない（AI を使わない問題で動く）。教員の ID は確認用の仮の値。
+{
+  "name": "タイピング練習（試用）",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "タイピング練習", "onAutoForward": "openBrowser" }
+  }
+}
